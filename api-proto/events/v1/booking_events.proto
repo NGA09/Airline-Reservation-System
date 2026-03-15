@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package events.v1;
+
+option go_package = "airline-booking/api-proto/events/v1;eventsv1";
+
+message BookingStartedPayload {
+  string booking_id = 1;
+  string flight_id = 2;
+  string user_id = 3;
+  repeated string passenger_ids = 4;
+}
+
+message SeatReservedPayload {
+  string booking_id = 1;
+  string flight_id = 2;
+  string seat_id = 3;
+  string saga_id = 4;
+}
+
+message SeatReleasedPayload {
+  string booking_id = 1;
+  string flight_id = 2;
+  string seat_id = 3;
+  string saga_id = 4;
+}
+
+message BookingConfirmedPayload {
+  string booking_id = 1;
+  string user_id = 2;
+}
+
+message BookingFailedPayload {
+  string booking_id = 1;
+  string reason = 2;
+}
+
+message SeatReleaseFailedPayload {
+  string booking_id = 1;
+  string seat_id = 2;
+  string reason = 3;
+}

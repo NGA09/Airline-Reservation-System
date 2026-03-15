@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: airline-booking-config
+  namespace: airline-booking
+data:
+  KAFKA_BROKERS: "kafka.kafka.svc.cluster.local:9092"
+  REDIS_ADDR: "redis-master.redis.svc.cluster.local:6379"
+  AUTH_ADDR: "auth-service:50051"
+  FLIGHT_ADDR: "flight-service:50051"
+  INVENTORY_ADDR: "inventory-service:50051"
+  BOOKING_ADDR: "booking-service:50051"
+  PAYMENT_ADDR: "payment-service:50051"

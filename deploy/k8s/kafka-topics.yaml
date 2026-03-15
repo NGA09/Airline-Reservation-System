@@ -1,0 +1,22 @@
+# Strimzi KafkaTopic CRs - apply after Kafka cluster is running
+# apiVersion: kafka.strimzi.io/v1beta2
+# kind: KafkaTopic
+# metadata:
+#   name: booking-events
+#   namespace: kafka
+#   labels:
+#     strimzi.io/cluster: my-cluster
+# spec:
+#   partitions: 6
+#   replicas: 1
+#   config:
+#     retention.ms: 604800000
+# ---
+# apiVersion: kafka.strimzi.io/v1beta2
+# kind: KafkaTopic
+# metadata:
+#   name: booking-dlt
+#   namespace: kafka
+# spec:
+#   partitions: 3
+#   replicas: 1

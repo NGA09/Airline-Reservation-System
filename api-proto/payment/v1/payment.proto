@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package payment.v1;
+
+option go_package = "airline-booking/api-proto/payment/v1;paymentv1";
+
+service PaymentService {
+  rpc ProcessPayment(ProcessPaymentRequest) returns (ProcessPaymentResponse);
+  rpc GetPaymentStatus(GetPaymentStatusRequest) returns (GetPaymentStatusResponse);
+}
+
+message ProcessPaymentRequest {
+  string booking_id = 1;
+  string saga_id = 2;
+  int64 amount_cents = 3;
+  string currency = 4;
+}
+
+message ProcessPaymentResponse {
+  string payment_id = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+message GetPaymentStatusRequest {
+  string booking_id = 1;
+}
+
+message GetPaymentStatusResponse {
+  string payment_id = 1;
+  string status = 2; // PENDING, COMPLETED, FAILED, REFUNDED
+  int64 amount_cents = 3;
+}

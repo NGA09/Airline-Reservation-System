@@ -1,0 +1,28 @@
+# Git and IDE
+.git
+.gitignore
+.idea
+.vscode
+*.swp
+*.swo
+
+# Docs and logs (not needed for build)
+*.md
+*.log
+debug-*.log
+
+# Build outputs
+bin/
+tmp/
+dist/
+
+# Tests (reduce context; not needed in image)
+*_test.go
+**/*_test.go
+
+# Kubernetes / deploy notes (optional; keep if you copy deploy scripts)
+# deploy/
+
+# Misc
+.DS_Store
+Thumbs.db

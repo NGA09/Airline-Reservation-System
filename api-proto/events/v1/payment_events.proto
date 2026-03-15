@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package events.v1;
+
+option go_package = "airline-booking/api-proto/events/v1;eventsv1";
+
+message PaymentCompletedPayload {
+  string payment_id = 1;
+  string booking_id = 2;
+  string saga_id = 3;
+  int64 amount_cents = 4;
+}
+
+message PaymentFailedPayload {
+  string payment_id = 1;
+  string booking_id = 2;
+  string saga_id = 3;
+  string reason = 4;
+}

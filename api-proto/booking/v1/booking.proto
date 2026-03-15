@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package booking.v1;
+
+option go_package = "airline-booking/api-proto/booking/v1;bookingv1";
+
+service BookingService {
+  rpc CreateBooking(CreateBookingRequest) returns (CreateBookingResponse);
+  rpc GetBooking(GetBookingRequest) returns (GetBookingResponse);
+}
+
+message CreateBookingRequest {
+  string flight_id = 1;
+  string user_id = 2;
+  repeated string passenger_names = 3;
+}
+
+message CreateBookingResponse {
+  string booking_id = 1;
+  string saga_id = 2;
+  string status = 3; // PENDING, CONFIRMED, FAILED, CANCELLED
+  string message = 4;
+}
+
+message GetBookingRequest {
+  string booking_id = 1;
+}
+
+message GetBookingResponse {
+  string booking_id = 1;
+  string flight_id = 2;
+  string user_id = 3;
+  string status = 4;
+  string seat_id = 5;
+  string saga_id = 6;
+}

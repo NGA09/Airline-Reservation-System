@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package events.v1;
+
+option go_package = "airline-booking/api-proto/events/v1;eventsv1";
+
+message EventEnvelope {
+  string event_id = 1;
+  string event_type = 2;
+  int32 event_version = 3;
+  int64 timestamp = 4;
+  string saga_id = 5;
+  string correlation_id = 6;
+  string trace_id = 7;
+  bytes payload = 8;
+}

@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package inventory.v1;
+
+option go_package = "airline-booking/api-proto/inventory/v1;inventoryv1";
+
+service InventoryService {
+  rpc GetSeatAvailability(GetSeatAvailabilityRequest) returns (GetSeatAvailabilityResponse);
+  rpc ReserveSeat(ReserveSeatRequest) returns (ReserveSeatResponse);
+  rpc ReleaseSeat(ReleaseSeatRequest) returns (ReleaseSeatResponse);
+}
+
+message GetSeatAvailabilityRequest {
+  string flight_id = 1;
+}
+
+message GetSeatAvailabilityResponse {
+  repeated Seat seats = 1;
+}
+
+message ReserveSeatRequest {
+  string flight_id = 1;
+  string seat_id = 2;
+  string saga_id = 3;
+  string booking_id = 4;
+}
+
+message ReserveSeatResponse {
+  bool success = 1;
+  string message = 2;
+  string seat_id = 3;
+}
+
+message ReleaseSeatRequest {
+  string flight_id = 1;
+  string seat_id = 2;
+  string saga_id = 3;
+}
+
+message ReleaseSeatResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Seat {
+  string id = 1;
+  string flight_id = 2;
+  string number = 3;
+  string state = 4; // AVAILABLE, LOCKED, BOOKED
+}
